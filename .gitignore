@@ -1,0 +1,8 @@
+node_modules/
+public/pyodide/
+__pycache__/
+*.pyc
+
+# Never commit games: every ROM comes from the visitor's own computer
+*.gb
+*.gbc

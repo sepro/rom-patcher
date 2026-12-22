@@ -1,0 +1,113 @@
+:root {
+  --ink: #101010;
+  --paper: #ffffff;
+  --highlight: #ffe100;
+  --error: #c41d0b;
+  --headline-font: Anton, Impact, sans-serif;
+  color-scheme: light;
+}
+
+/* Each hack is its own magazine issue: same layout, different ink */
+[data-hack='dixie'] {
+  --cover: #1539e0;
+  --accent: #c41d0b;
+  --feature: #3a0d3f;
+  --feature-ink: #fff4d6;
+  --stripe-light: #ff9ac0;
+  --stripe-dark: #f27aa9;
+}
+
+[data-hack='jurassic-park'] {
+  --cover: #b2341a;
+  --accent: #1f6b3a;
+  --feature: #b1d3b0;
+  --feature-ink: #101010;
+  --stripe-light: #8cc08f;
+  --stripe-dark: #74ae78;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Archivo, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--headline-font);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:is(a, button, summary):focus-visible,
+.file-input:focus-visible + label {
+  outline: 4px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.band {
+  padding-inline: max(16px, min(4vw, 56px));
+}
+
+.band > * {
+  max-width: 1168px;
+  margin-inline: auto;
+}
+
+.text-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.dixie-tint {
+  filter: url('#dixie-tint');
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

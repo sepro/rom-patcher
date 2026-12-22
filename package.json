@@ -1,0 +1,28 @@
+{
+  "name": "rom-patcher",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prepare-files": "node scripts/check-submodules.js && node scripts/copy-pyodide.js",
+    "predev": "npm run prepare-files",
+    "dev": "vite",
+    "prebuild": "npm run prepare-files",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:browser": "node tests/browser/walkthrough.js"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "playwright": "1.63.0",
+    "svelte": "^5.63.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo": "^5.3.1",
+    "pyodide": "^314.0.8"
+  }
+}
