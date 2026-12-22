@@ -11,6 +11,14 @@ There are no ROMs in this repository, and ROMs are never uploaded. Visitors need
 
 ## Getting started
 
+### In a dev container
+
+With Docker and the VS Code **Dev Containers** extension, clone the repository with its submodules (see below), open the
+folder and choose **Reopen in Container**. Node.js, Python with Pillow, the GitHub CLI and the test browser are all
+included, so you can go straight to `npm run dev`.
+
+### On your own machine
+
 You need Node.js 22.12 or newer.
 
 ```bash

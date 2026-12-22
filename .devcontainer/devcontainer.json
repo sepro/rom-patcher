@@ -1,0 +1,25 @@
+{
+  "name": "ROM Patcher",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "node",
+
+  // Chromium needs more shared memory than Docker gives by default
+  "runArgs": ["--init", "--ipc=host"],
+
+  // Packages contain Linux programs, keep them apart from a Windows or macOS install
+  "mounts": ["source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"],
+
+  "postCreateCommand": "sudo chown node node_modules && npm ci && git submodule update --init",
+
+  "forwardPorts": [5173, 4173],
+  "portsAttributes": {
+    "5173": { "label": "Development site", "onAutoForward": "openBrowserOnce" },
+    "4173": { "label": "Preview of the built site" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["svelte.svelte-vscode", "vitest.explorer", "ms-python.python"]
+    }
+  }
+}

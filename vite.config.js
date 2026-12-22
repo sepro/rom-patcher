@@ -5,6 +5,9 @@ export default defineConfig({
   // Relative URLs let the same build work at a domain root or in a GitHub Pages subfolder
   base: './',
   plugins: [svelte()],
+  // A fixed address, so VS Code can always forward it out of the dev container
+  server: { host: '127.0.0.1' },
+  preview: { host: '127.0.0.1' },
   worker: { format: 'es' },
   build: {
     // GitHub Pages can serve this folder straight from the main branch
