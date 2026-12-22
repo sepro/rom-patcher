@@ -1,0 +1,6 @@
+[submodule "dkl-dixie-release"]
+	path = patches/dkl-dixie-release
+	url = https://github.com/sepro/dkl-dixie-release.git
+[submodule "jurassic-park-dx"]
+	path = patches/jurassic-park-dx
+	url = https://github.com/sepro/Jurassic-Park-DX.git
