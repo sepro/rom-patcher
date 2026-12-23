@@ -18,7 +18,9 @@ export const dixieEdition = {
     { id: 'dkl2', name: 'Donkey Kong Land 2', size: HALF_MEGABYTE, sha1: dixieManifest.inputs.dkl2.sha1 }
   ],
   output: { fileName: 'dkl1_dixie.gb', size: HALF_MEGABYTE, sha1: dixieManifest.output_sha1 },
-  buildNote: 'Building takes a few minutes. We then compare the result with the released build before you can save it.',
+  // Shown in a dialog while building, leave it out for hacks that build in seconds
+  longBuildDuration: '5 to 10 minutes',
+  buildNote: 'Building takes 5 to 10 minutes. We then compare the result with the released build before you can save it.',
   playNote: 'Play it in any Game Boy emulator or on a flash cart.',
   disclaimer:
     'Fan project, not affiliated with Nintendo, Rare or other rights holders. No game data is included. Use ROMs dumped from cartridges you own, and please don’t share the built ROM.'

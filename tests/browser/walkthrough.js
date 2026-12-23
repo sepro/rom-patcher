@@ -76,6 +76,7 @@ const journeys = {
     await page.getByLabel('Choose another file').setInputFiles(asFile('park.gb', hacks.park.roms.jurassicPark));
     await page.getByText('✓ park.gb verified').waitFor();
     await page.getByRole('button', { name: 'Build my ROM' }).click();
+    assert.equal(await page.getByRole('dialog').count(), 0);
     await page.getByText('✓ Verified: identical to the released build').waitFor({ timeout: 40_000 });
     await capture('park-done');
     assert.equal(await downloadedChecksum(page, 'Jurassic Park DX.gbc'), sha1(hacks.park.target));
@@ -94,8 +95,13 @@ const journeys = {
     await capture('dixie-ready');
 
     await page.getByRole('button', { name: 'Build my ROM' }).click();
-    await page.getByRole('progressbar').waitFor();
-    await capture('dixie-building');
+    const waitDialog = page.getByRole('dialog', { name: 'Hang on, this takes 5 to 10 minutes' });
+    await waitDialog.getByText('Leave this browser tab open').waitFor();
+    assert.ok(await waitDialog.getByRole('progressbar').isVisible());
+    await capture('dixie-wait-dialog');
+    await waitDialog.getByRole('button', { name: 'OK, I’ll wait' }).click();
+    await waitDialog.waitFor({ state: 'detached' });
+    assert.ok(await page.getByRole('progressbar').isVisible());
     await page.getByRole('link', { name: 'Jurassic Park DX' }).click();
     await page.getByRole('heading', { name: 'A tour of the park' }).waitFor();
     await page.getByRole('link', { name: 'Dixie Edition' }).click();
@@ -125,7 +131,14 @@ const journeys = {
     assert.ok(await page.locator('[data-rom-slot=dkl1]').getByText('✓ a.gb verified').isVisible());
 
     await page.getByRole('button', { name: 'Build my ROM' }).click();
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog').waitFor({ state: 'detached' });
     await page.getByRole('button', { name: 'Cancel' }).click();
+    assert.ok(await page.getByRole('button', { name: 'Build my ROM' }).isVisible());
+
+    await page.getByRole('button', { name: 'Build my ROM' }).click();
+    await page.getByRole('button', { name: 'Cancel the build' }).click();
+    await page.getByRole('dialog').waitFor({ state: 'detached' });
     assert.ok(await page.getByRole('button', { name: 'Build my ROM' }).isVisible());
     await finish();
   },
