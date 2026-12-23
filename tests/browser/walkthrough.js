@@ -98,6 +98,7 @@ const journeys = {
     const waitDialog = page.getByRole('dialog', { name: 'Hang on, this takes 5 to 10 minutes' });
     await waitDialog.getByText('Leave this browser tab open').waitFor();
     assert.ok(await waitDialog.getByRole('progressbar').isVisible());
+    assert.equal(await page.title(), 'Building… Dixie Edition | ROM Patcher');
     await capture('dixie-wait-dialog');
     await waitDialog.getByRole('button', { name: 'OK, I’ll wait' }).click();
     await waitDialog.waitFor({ state: 'detached' });
@@ -106,6 +107,7 @@ const journeys = {
     await page.getByRole('heading', { name: 'A tour of the park' }).waitFor();
     await page.getByRole('link', { name: 'Dixie Edition' }).click();
     await page.getByText('✓ Verified: identical to the released build').waitFor({ timeout: 40_000 });
+    assert.equal(await page.title(), '✓ Ready: Dixie Edition | ROM Patcher');
     assert.equal(await downloadedChecksum(page, 'dkl1_dixie.gb'), sha1(hacks.dixie.target));
 
     await page.getByRole('button', { name: 'Start over' }).click();
@@ -152,6 +154,7 @@ const journeys = {
     ]);
     await page.getByRole('button', { name: 'Build my ROM' }).click();
     await page.getByRole('alert').getByText('The build didn’t work').waitFor({ timeout: 40_000 });
+    assert.equal(await page.title(), '✕ Failed: Dixie Edition | ROM Patcher');
     assert.equal(await page.getByRole('button', { name: /Download/ }).count(), 0);
     await page.getByText('Technical details').click();
     assert.match(await page.locator('pre').innerText(), /out of space/);

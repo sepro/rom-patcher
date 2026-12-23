@@ -18,6 +18,10 @@
   const session = $derived(sessions[hack.id]);
   const isBuilding = $derived(Object.values(sessions).some(({ phase }) => phase === 'building'));
 
+  // Lets visitors wait in another tab and still see when their ROM is ready
+  const tabStatuses = { building: 'Building… ', done: '✓ Ready: ', failed: '✕ Failed: ' };
+  const tabStatus = $derived(tabStatuses[session.phase] ?? '');
+
   // Without this, a file dropped next to a slot would replace the page
   function acceptDrag(event) {
     if (!event.dataTransfer?.types.includes('Files')) return;
@@ -43,7 +47,7 @@
   }
 </script>
 
-<svelte:head><title>{hack.name} | ROM Patcher</title></svelte:head>
+<svelte:head><title>{tabStatus}{hack.name} | ROM Patcher</title></svelte:head>
 
 <svelte:window
   onhashchange={() => (hack = findHackInUrl())}
