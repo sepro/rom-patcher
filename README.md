@@ -42,10 +42,11 @@ The tests use made-up games, so they need no real ROMs.
 
 ## Publishing on GitHub Pages
 
-`docs/` holds the finished site and is committed on purpose. In the repository settings, open **Pages**, choose
-**Deploy from a branch**, then `main` and `/docs`.
+`docs/` holds the finished site and is committed on purpose. Every push to `main` publishes that folder through
+`.github/workflows/deploy.yml`, so run `npm run build` and commit `docs/` to update the live site.
 
-GitHub Pages fetches the submodules too, so both hack repositories have to be public.
+This needs one setting: under **Settings > Pages**, set **Source** to **GitHub Actions**. The "Deploy from a branch"
+option also downloads the submodules, and fails when one of them is private.
 
 ## Updating a hack
 
